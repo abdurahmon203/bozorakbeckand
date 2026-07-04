@@ -67,8 +67,8 @@ class BuyerProfileAdmin(admin.ModelAdmin):
 @admin.register(SellerProfile)
 class SellerProfileAdmin(admin.ModelAdmin):
     """Admin interface for SellerProfile model."""
-    list_display = ['user', 'bio', 'created_at', 'updated_at']
-    list_filter = ['created_at', 'updated_at']
+    list_display = ['user', 'plan', 'bio', 'created_at', 'updated_at']
+    list_filter = ['plan', 'created_at', 'updated_at']
     search_fields = ['user__email', 'user__first_name', 'user__last_name', 'bio']
     ordering = ['-created_at']
     readonly_fields = ['created_at', 'updated_at']

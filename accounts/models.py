@@ -92,6 +92,7 @@ class BuyerProfile(models.Model):
 
 class SellerProfile(models.Model):
     user = models.OneToOneField(User, on_delete=models.CASCADE, related_name='seller_profile')
+    plan = models.ForeignKey('stores.Plan', on_delete=models.PROTECT, null=True, blank=True, related_name='sellers')
     bio = models.TextField(null=True, blank=True)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)

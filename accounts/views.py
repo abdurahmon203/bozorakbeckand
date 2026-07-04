@@ -596,6 +596,7 @@ class DeleteAccountView(APIView):
             '- The user will be logged out immediately.\n'
             '- **Authorization**: `Bearer <access_token>` header required.'
         ),
+        methods=['POST'],
         request=DeleteAccountSerializer,
         responses={
             200: OpenApiResponse(
@@ -618,7 +619,7 @@ class DeleteAccountView(APIView):
             ),
         ]
     )
-    def delete(self, request):
+    def post(self, request):
         serializer = DeleteAccountSerializer(data=request.data, context={'request': request})
         if serializer.is_valid():
             user = request.user

@@ -36,6 +36,9 @@ INSTALLED_APPS = [
     # Local Apps (must come before django.contrib.auth to override createsuperuser)
     'accounts',
     'core',
+    'stores',
+    'products',
+    'cart',
     
     'django.contrib.admin',
     'django.contrib.auth',
